@@ -1,0 +1,122 @@
+{
+  "schema": "bitshift-report-v1",
+  "files_scanned": 2,
+  "summary": {
+    "critical": 1,
+    "high": 7,
+    "medium": 3
+  },
+  "findings": [
+    {
+      "path": "inspector.py",
+      "line": 15,
+      "column": 5,
+      "symbol": "set_weights",
+      "severity": "critical",
+      "group": "state_change",
+      "hint": "Legacy state-changing call. Review the official migration guide and requirements manually. No transaction or rewrite is generated.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 3,
+      "column": 1,
+      "symbol": "AsyncSubtensor",
+      "severity": "high",
+      "group": "removed_api",
+      "hint": "Use the unified Subtensor async context manager; do not mechanically remove await.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 6,
+      "column": 13,
+      "symbol": "metagraph",
+      "severity": "high",
+      "group": "read_api",
+      "hint": "Use subnets.metagraph. The graph is now a collection of per-neuron records.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 10,
+      "column": 15,
+      "symbol": "get_all_subnets_info",
+      "severity": "high",
+      "group": "read_api",
+      "hint": "Use subnets.all and check typed SubnetInfo records.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 11,
+      "column": 14,
+      "symbol": "get_current_block",
+      "severity": "high",
+      "group": "read_api",
+      "hint": "Use the documented block property or async block method.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 18,
+      "column": 22,
+      "symbol": "neurons_lite",
+      "severity": "high",
+      "group": "read_api",
+      "hint": "Use neurons.all with the lite option.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "requirements.txt",
+      "line": 1,
+      "column": 1,
+      "symbol": "bittensor",
+      "severity": "high",
+      "group": "dependency",
+      "hint": "This version constraint targets the old SDK. Plan and test a v11 upgrade deliberately.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "requirements.txt",
+      "line": 2,
+      "column": 1,
+      "symbol": "bittensor-cli",
+      "severity": "high",
+      "group": "dependency",
+      "hint": "This standalone legacy package is superseded by the unified SDK. Review dependency migration before changing the environment.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 7,
+      "column": 5,
+      "symbol": "sync",
+      "severity": "medium",
+      "group": "semantic_change",
+      "hint": "Refetch a graph at the intended block; the old mutating sync API is not retained.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 8,
+      "column": 14,
+      "symbol": "I",
+      "severity": "medium",
+      "group": "semantic_change",
+      "hint": "Use each neuron's incentive field.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    },
+    {
+      "path": "inspector.py",
+      "line": 9,
+      "column": 17,
+      "symbol": "axons",
+      "severity": "medium",
+      "group": "semantic_change",
+      "hint": "Each neuron has an axon value; validate the endpoint representation.",
+      "doc": "https://www.bittensor.com/docs/migration"
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,28 @@
+test_alias_propagates (test_scanner.StaticTests.test_alias_propagates) ... ok
+test_all_mutations (test_scanner.StaticTests.test_all_mutations) ... ok
+test_all_reads (test_scanner.StaticTests.test_all_reads) ... ok
+test_async_with (test_scanner.StaticTests.test_async_with) ... ok
+test_branch_agreement (test_scanner.StaticTests.test_branch_agreement) ... ok
+test_branch_uncertainty (test_scanner.StaticTests.test_branch_uncertainty) ... ok
+test_determinism (test_scanner.StaticTests.test_determinism) ... ok
+test_direct_import (test_scanner.StaticTests.test_direct_import) ... ok
+test_do_not_execute (test_scanner.StaticTests.test_do_not_execute) ... ok
+test_function_shadow (test_scanner.StaticTests.test_function_shadow) ... ok
+test_graph_fields (test_scanner.StaticTests.test_graph_fields) ... ok
+test_loop_shadow (test_scanner.StaticTests.test_loop_shadow) ... ok
+test_modern_graph (test_scanner.StaticTests.test_modern_graph) ... ok
+test_modern_namespace (test_scanner.StaticTests.test_modern_namespace) ... ok
+test_no_raw_source_in_report (test_scanner.StaticTests.test_no_raw_source_in_report) ... ok
+test_parse_errors (test_scanner.StaticTests.test_parse_errors) ... ok
+test_pin (test_scanner.StaticTests.test_pin) ... ok
+test_private_dirs_and_symlinks (test_scanner.StaticTests.test_private_dirs_and_symlinks) ... ok
+test_python_local_shadow (test_scanner.StaticTests.test_python_local_shadow) ... ok
+test_reassigned_alias (test_scanner.StaticTests.test_reassigned_alias) ... ok
+test_report_escapes_html (test_scanner.StaticTests.test_report_escapes_html) ... ok
+test_toml_array (test_scanner.StaticTests.test_toml_array) ... ok
+test_unrelated_name (test_scanner.StaticTests.test_unrelated_name) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.010s
+
+OK
