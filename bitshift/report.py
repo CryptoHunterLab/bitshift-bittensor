@@ -1,0 +1,16 @@
+from html import escape
+
+def html_report(report):
+    summ=report["summary"]
+    colors={"critical":"#fb7185","high":"#fbbf24","medium":"#60a5fa"}
+    cards="".join(f'<div class="metric"><span>{escape(k.upper())}</span><strong style="color:{colors[k]}">{int(v)}</strong></div>' for k,v in summ.items())
+    rows=[]
+    for f in report["findings"]:
+        cells=[f["severity"],f'{f["path"]}:{f["line"]}',f["symbol"],f["group"],f["hint"]]
+        rows.append("<tr>"+"".join(f"<td>{escape(str(v))}</td>" for v in cells)+"</tr>")
+    skipped="".join(f'<li>{escape(item["path"])}: {escape(item["reason"])}</li>' for item in report["skipped"])
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BitShift report</title>
+<style>
+:root{{color-scheme:dark;--bg:#0d1420;--panel:#152235;--text:#e2e8f0;--muted:#9fb0c5;--line:#293b52}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}}main{{max-width:1200px;margin:auto;padding:40px 24px}}.eyebrow{{color:#6ee7b7;text-transform:uppercase;letter-spacing:.16em;font-size:12px}}h1{{font-size:42px;margin:10px 0}}h2{{margin-top:30px}}p{{color:var(--muted);line-height:1.6}}.metrics{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:28px 0}}.metric{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}}.metric span{{color:var(--muted);font-size:12px;letter-spacing:.08em}}.metric strong{{font-size:36px}}.table{{overflow:auto;border:1px solid var(--line);border-radius:14px}}table{{width:100%;border-collapse:collapse;min-width:720px}}th,td{{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}}th{{background:var(--panel);color:#cbd5e1;white-space:nowrap}}td:first-child{{font-family:monospace;text-transform:uppercase}}td:nth-child(3){{font-family:monospace;color:#93c5fd}}a{{color:#6ee7b7}}.pill{{display:inline-block;border:1px solid #34d399;padding:6px 10px;border-radius:999px;color:#a7f3d0}}footer{{margin-top:28px;color:var(--muted);font-size:13px}}</style></head>
+<body><main><div class="eyebrow">Developer tooling · v11 readiness</div><h1>BitShift</h1><span class="pill">STATIC ANALYSIS · NO WALLET · NO EXECUTION</span><p>Offline Bittensor SDK migration diagnostics. Findings are review hints, not verified runtime failures or automatic code changes.</p><div class="metrics"><div class="metric"><span>FILES SCANNED</span><strong>{int(report["files_scanned"])}</strong></div>{cards}</div><h2>Migration findings</h2><div class="table"><table><thead><tr><th>Severity</th><th>Source</th><th>Symbol</th><th>Category</th><th>Action for reviewer</th></tr></thead><tbody>{''.join(rows) or '<tr><td colspan="5">No matching rules detected. This does not establish compatibility.</td></tr>'}</tbody></table></div><h2>Skipped files</h2><ul>{skipped or '<li>None in this scan.</li>'}</ul><footer>Rule reference: <a href="https://www.bittensor.com/docs/migration">official Bittensor migration guide</a>. Only code locations, identified symbols and rule hints are reported. Never submit or publish a report without reviewing it.</footer></main></body></html>'''
